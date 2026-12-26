@@ -354,6 +354,17 @@ html { scroll-behavior: smooth; }
 .etat-ligne { min-height: 20px; margin: 0 var(--gouttiere) 12px; }
 .vide { padding: 32px 20px; }
 
+/* À propos */
+.page__texte { display: grid; gap: clamp(40px, 4.4vw, 64px); max-width: 70ch; padding: 20px var(--gouttiere) 0; box-sizing: content-box; }
+.bloc-texte { display: grid; gap: 12px; }
+.bloc-texte .texte { max-width: none; }
+.bloc-texte a { color: var(--accent-hover); text-underline-offset: 3px; }
+.bloc-texte a:hover { color: var(--text); }
+.credits { display: grid; gap: 4px; margin: 0; }
+.credits dt { font-weight: 700; }
+.credits dd { margin: 0 0 12px; color: var(--text-secondary); line-height: 1.6; }
+.a-completer { padding: 2px 8px; border: 1px dashed var(--warning); border-radius: var(--r-s); color: var(--warning); }
+
 /* Chaînes et liste : autant de colonnes que la largeur le permet */
 .mosaique { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--chaine-l), 100%), 1fr)); gap: 24px clamp(8px, .9vw, 14px); padding: 0 var(--gouttiere); }
 .mosaique--cartes { grid-template-columns: repeat(auto-fill, minmax(min(var(--carte-l), 100%), 1fr)); }
