@@ -352,6 +352,14 @@ html { scroll-behavior: smooth; }
 .etat-ligne { min-height: 20px; margin: 0 var(--gouttiere) 12px; }
 .vide { padding: 32px 20px; }
 
+/* Chaînes et liste : autant de colonnes que la largeur le permet */
+.mosaique { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--chaine-l), 100%), 1fr)); gap: 24px clamp(8px, .9vw, 14px); padding: 0 var(--gouttiere); }
+.mosaique--cartes { grid-template-columns: repeat(auto-fill, minmax(min(var(--carte-l), 100%), 1fr)); }
+.mosaique__case { position: relative; min-width: 0; }
+.mosaique .chaine, .mosaique .carte { width: auto; }
+.mosaique .lien { max-width: 100%; }
+.mosaique__case > .btn-icone { position: absolute; top: 4px; right: 4px; z-index: 2; background: rgb(var(--bg-rgb) / .7); }
+
 /* Le titre reste lisible quand la grille défile de côté : il glisse dans sa case, à droite du nom de la chaîne */
 .grille__prog > * { position: sticky; left: calc(var(--col) + 12px); justify-self: start; max-width: 100%; }
 
