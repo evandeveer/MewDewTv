@@ -325,7 +325,13 @@ html { scroll-behavior: smooth; }
 
 /* À la une : la hauteur suit le texte quand l'écran est très bas */
 .hero { min-height: max-content; background: linear-gradient(160deg, var(--halo), var(--surface)); }
-.hero__corps { min-width: 0; }
+.hero__corps { position: relative; isolation: isolate; min-width: 0; }
+/* Voile derrière le texte : il reste lisible sur une photo très claire */
+.hero__corps::before {
+  content: ''; position: absolute; inset: -56px -160px 0 0; z-index: -1; background: rgb(var(--bg-rgb) / .74); pointer-events: none;
+  mask: linear-gradient(0deg, #000 calc(100% - 76px), transparent), linear-gradient(90deg, #000 62%, transparent); mask-composite: intersect;
+}
+@media (max-width: 640px) { .hero__corps::before { right: 0; mask: linear-gradient(0deg, #000 calc(100% - 76px), transparent); } }
 .hero .titre-hero { overflow-wrap: anywhere; }
 
 /* Sans photo, ou si elle ne charge pas : le nom de la chaîne sur la plaque violette */
