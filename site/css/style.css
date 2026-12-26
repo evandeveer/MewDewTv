@@ -349,6 +349,8 @@ html { scroll-behavior: smooth; }
 .page__tete .titre-section { padding-inline: var(--gouttiere); }
 .page__tete .exemple { margin-top: 4px; }
 .filtres .btn-icone { flex: none; }
+#liste:focus { outline: none; }
+#liste .etat { margin-top: 24px; }
 .etat-ligne { min-height: 20px; margin: 0 var(--gouttiere) 12px; }
 .vide { padding: 32px 20px; }
 
