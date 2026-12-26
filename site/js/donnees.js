@@ -3,7 +3,6 @@
 
 const FUSEAU = 'Europe/Paris';
 export const MINUTE = 60_000;
-export const HEURE = 60 * MINUTE;
 const DEBUT_JOURNEE = 6 * 60; // une journée de télé va de 6 h à 6 h
 
 /* ---------- Heure de Paris ---------- */
