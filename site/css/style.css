@@ -381,6 +381,8 @@ html { scroll-behavior: smooth; }
 .grille__prog.is-hors .info { color: var(--text-tertiary); }
 .grille__prog.is-hors:hover { border-color: var(--border-hover); background: var(--surface-hover); }
 
+/* ---------- Fiche et recherche : DESIGN.md, chapitre 4 ---------- */
+
 /* Fiche d'un programme */
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .fiche {

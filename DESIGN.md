@@ -25,6 +25,12 @@
 | Ma liste | Chaînes et programmes favoris, gardés dans le navigateur |
 | À propos | Sources des données, crédits, mentions légales |
 
+**Panneaux** : ils s'ouvrent au-dessus de toutes les pages et ne changent pas de page.
+| Panneau | Rôle |
+|---------|------|
+| Fiche | Un programme : résumé, horaire, lien officiel, ajout à la liste |
+| Recherche | Trouver un programme ou une chaîne |
+
 ## 2. Color Palette & Roles
 
 ```css
@@ -338,6 +344,72 @@ Un programme de moins de 15 minutes est rattaché au programme voisin : sa case 
 .grille__trait { position: absolute; top: 40px; bottom: 8px; left: calc(var(--col) + (100% - var(--col)) * var(--maintenant)); z-index: 2; width: 2px; background: var(--direct); pointer-events: none; }
 ```
 
+### Programme sheet
+La fiche d'un programme. Elle s'ouvre depuis une carte, une chaîne, une case de la grille ou un résultat de recherche.
+```css
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.fiche {
+  width: min(640px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: var(--r-l); background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border), var(--ombre-carte);
+}
+.fiche[open] { animation: monte var(--t-moyen) var(--ease-out); }
+.fiche::backdrop { background: rgb(var(--noir-rgb) / .72); }
+.fiche .carte__media { border-radius: 0; box-shadow: none; }
+.fiche__fermer { position: absolute; top: 8px; right: 8px; z-index: 3; background: rgb(var(--bg-rgb) / .7); }
+.fiche__fermer:hover { background: var(--surface-hover); }
+.fiche__corps { display: grid; gap: 16px; padding: 20px; }
+.fiche__temps { display: grid; gap: 8px; }
+.fiche__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.fiche .btn { flex: 1 1 auto; white-space: normal; }
+.fiche__exemple { color: var(--text-tertiary); font-size: 13px; }
+```
+- **Ordre** : photo, titre, chaîne et genre, horaire, résumé, abonnement s'il y en a un, boutons, mention d'exemple.
+- **Photo** : au format 16/9. Sans photo, une plaque violette porte le nom de la chaîne.
+- **Horaire** : en cours, l'heure de début, le temps restant et la progression. À venir, « Ce soir à 21:10 » et la durée. Passé, « Terminé à 22:45 ».
+- **Boutons** : « Regarder sur arte.tv » en violet, « Ma liste » en verre. Jamais de bouton blanc : la page derrière peut déjà en montrer un.
+- **Fermer** : la croix, un appui à côté, Échap ou le bouton Retour du téléphone. Chaque fiche a son adresse, donc son lien se partage.
+
+### Search
+La recherche s'ouvre avec la loupe, en haut de chaque page. C'est une balise `<dialog>`, comme la fiche.
+```css
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.recherche {
+  --gouttiere: 20px;
+  width: min(760px, calc(100% - 24px)); height: calc(100dvh - 24px); max-height: 900px; margin: 12px auto auto; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: var(--r-l); background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border), var(--ombre-carte);
+}
+.recherche[open] { animation: monte var(--t-moyen) var(--ease-out); }
+.recherche::backdrop { background: rgb(var(--noir-rgb) / .72); }
+.recherche__barre { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 12px 8px 12px var(--gouttiere); background: var(--surface); }
+.recherche__champ { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid var(--border); border-radius: var(--r-pilule); background: var(--bg); color: var(--text-secondary); transition: border-color var(--t-court); }
+.recherche__champ:hover { border-color: var(--border-hover); }
+.recherche__champ:focus-within { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+.recherche__champ svg { flex: none; }
+.recherche__champ input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: none; background: none; color: var(--text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.recherche__champ input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.recherche__champ input::-webkit-search-cancel-button { display: none; }
+.recherche__compte { padding: 4px var(--gouttiere) 8px; }
+.recherche .exemple { margin: 0 var(--gouttiere) 8px; }
+.recherche__resultats { padding-bottom: 20px; }
+.recherche__resultats > .titre-section { padding: 12px var(--gouttiere) 0; font-size: 20px; }
+.recherche__resultats > .texte { padding-inline: var(--gouttiere); }
+.resultats { margin: 8px 0 0; padding: 0 calc(var(--gouttiere) - 8px); list-style: none; }
+.resultat {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; min-height: 64px; padding: 10px 8px; border-radius: var(--r-s); color: inherit; text-decoration: none;
+  transition: background var(--t-court);
+}
+.resultat:hover { background: var(--surface-hover); }
+.resultat:active { background: var(--halo); }
+.resultat:focus-visible { outline-offset: -2px; }
+.resultat__quand { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; grid-column: 2; grid-row: 1 / span 2; }
+```
+- **Ordre** : champ, nombre de résultats, mention d'exemple, chaînes, puis programmes. Le champ reste visible quand la liste défile.
+- **Résultats** : les chaînes reprennent la tuile de chaîne. Chaque programme est une ligne de la liste, qui ouvre sa fiche par-dessus la recherche. 30 programmes au maximum.
+- **Correspondance** : sans tenir compte des accents ni des pluriels, dès le début d'un mot. Les titres passent avant les genres, puis le reste.
+- **Texte du champ** : 16px au minimum, sinon l'iPhone agrandit la page.
+- **Champ vide ou sans résultat** : une phrase qui aide, jamais un panneau vide.
+- **Fermer** : comme la fiche. Fermer une fiche ouverte depuis la recherche ramène aux résultats.
+
 ### Footer
 ```css
 .pied { position: relative; margin-top: clamp(50px, 8vw, 100px); padding: clamp(32px, 4vw, 56px) var(--gouttiere); border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, rgb(var(--surface-rgb) / .55)); }
@@ -384,7 +456,7 @@ Un programme de moins de 15 minutes est rattaché au programme voisin : sa case 
 | Plat | Fond seul | Texte, têtes de section |
 | Filet | `0 0 0 1px var(--border)` | Cartes, chaînes, grille au repos |
 | Halo | `var(--lueur-douce)` + filet clair | Survol des cartes et des chaînes |
-| Levé | `var(--ombre-carte)` | Carte survolée, fiche ouverte |
+| Levé | `var(--ombre-carte)` | Carte survolée, fiche et recherche ouvertes |
 | Néon | `var(--lueur)` | Survol du bouton principal, et rien d'autre |
 
 La profondeur vient de la lumière : plus un élément compte, plus il éclaire autour de lui.
@@ -449,6 +521,8 @@ majNav();
 - Bouton : lueur au survol, réduction à 96 % à l'appui.
 - Carte : image agrandie de 5 %, lumière qui suit la souris (calculée une fois par image affichée).
 - Chaîne : montée de 3px et reflet unique.
+- Fiche et recherche : montée courte à l'ouverture (`--t-moyen`). Le fond s'assombrit, sans flou, et la page derrière ne défile plus.
+- Résultat de recherche : fond éclairci au survol.
 - Focus clavier : contour lilas de 2px, partout, jamais retiré.
 
 ### Special Effects
@@ -494,7 +568,7 @@ Le détail à remarquer : dans la grille, le trait rouge avance réellement avec
 | Mobile | ≤ 640px | Barre d'onglets en bas, hero vertical, boutons pleine largeur |
 
 **Touch Targets** : 44 × 44px au minimum
-**Collapsing Strategy** : les liens du haut deviennent une barre d'onglets en bas. Les rangées gardent leur défilement horizontal. La grille défile de côté, avec le nom des chaînes fixe.
+**Collapsing Strategy** : les liens du haut deviennent une barre d'onglets en bas. Les rangées gardent leur défilement horizontal. La grille défile de côté, avec le nom des chaînes fixe. La fiche et la recherche gardent 12px de marge de chaque côté, et l'horaire d'un résultat passe sous son titre.
 
 ```css
 @media (max-width: 1024px) {
@@ -520,5 +594,8 @@ Le détail à remarquer : dans la grille, le trait rouge avance réellement avec
   .onglets a { display: grid; flex: 1; justify-items: center; align-content: center; gap: 3px; min-height: 52px; border-radius: var(--r-l); color: var(--text-secondary); font-size: 11px; font-weight: 600; text-decoration: none; }
   .onglets a[aria-current='page'] { background: rgb(var(--accent-rgb) / .3); color: var(--text); }
   .onglets svg { width: 20px; height: 20px; }
+  .recherche { --gouttiere: 16px; }
+  .resultat { grid-template-columns: minmax(0, 1fr); }
+  .resultat__quand { justify-content: flex-start; grid-column: auto; grid-row: auto; }
 }
 ```
