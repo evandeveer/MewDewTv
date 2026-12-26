@@ -335,6 +335,7 @@ html { scroll-behavior: smooth; }
   font-size: clamp(17px, 1.6vw, 24px); font-weight: 800; letter-spacing: -.02em; text-align: center;
 }
 .carte__media img { position: relative; }
+.vitrine .carte:first-child .carte__media img { position: absolute; inset: 0; } /* une image haute n'étire pas la vitrine */
 .carte__infos { display: flex; flex-wrap: wrap; gap: 0 14px; }
 
 .chaine__infos { display: grid; gap: 8px; min-width: 0; }
@@ -343,6 +344,12 @@ html { scroll-behavior: smooth; }
 
 .grille__prog--vide { background: none; }
 .grille__prog--vide:hover { border-color: transparent; background: none; }
+
+/* Sources des vrais programmes. Un résumé peut être long : il est coupé dans le héros et entier dans la fiche. */
+.hero .texte { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
+.sources { display: grid; justify-items: start; margin-top: 24px; }
+.logo-tmdb { display: block; margin-top: 12px; }
+.sources__titre { color: var(--text-tertiary); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Pages intérieures */
 .page__tete { margin: calc(var(--nav-h) + 24px) 0 12px; }

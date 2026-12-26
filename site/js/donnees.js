@@ -102,6 +102,8 @@ const jourTele = (t) => {
 class Guide {
   constructor(brut, t) {
     this.exemple = brut.exemple === true;
+    this.images = brut.images ?? null; // service qui fournit les images et les résumés des vrais programmes
+    this.maj = lireDate(brut.maj);
     this.reference = JSON.stringify(jourTele(t));
     this.chaines = brut.chaines.filter((c) => site(c.lien)).map((c) => ({ ...c, site: site(c.lien) }));
     this.programmes = [];
@@ -126,6 +128,7 @@ class Guide {
       });
       this.grilles.set(id, propre);
     }
+    this.fin = Math.max(0, ...[...this.grilles.values()].map((l) => l.at(-1)?.fin ?? 0));
     this.passages = new Map(); // tous les passages d'un même programme, du plus ancien au plus récent
     for (const p of this.programmes) this.passages.set(p.cle, [...(this.passages.get(p.cle) ?? []), p]);
     for (const liste of this.passages.values()) liste.sort((a, b) => a.debut - b.debut);
@@ -169,10 +172,12 @@ export const enCours = (p, t) => p.debut != null && p.debut <= t && t < (p.fin ?
 
 let brut;
 export async function charger(t = Date.now()) {
-  if (!brut) {
+  try {
     const reponse = await fetch(new URL('../donnees/programmes.json', import.meta.url), { cache: 'no-cache' });
     if (!reponse.ok) throw new Error(`programmes.json a répondu ${reponse.status}`);
     brut = await reponse.json();
+  } catch (erreur) {
+    if (!brut) throw erreur; // une page restée ouverte sans réseau garde les programmes déjà reçus
   }
   return new Guide(brut, t);
 }

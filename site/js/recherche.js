@@ -30,7 +30,7 @@ let guide;
 let index = [];
 function indexer() {
   index = [...guide.passages.keys()].map((cle) => {
-    const p = guide.programmes.find((x) => x.cle === cle);
+    const p = guide.passages.get(cle)[0];
     return { cle, titre: mots(p.titre), genre: mots(`${p.genre} ${p.categorie ?? ''}`), tout: mots(`${p.titre} ${p.chaine.nom} ${p.genre} ${p.categorie ?? ''} ${p.resume ?? ''}`) };
   });
 }

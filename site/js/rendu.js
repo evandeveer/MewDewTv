@@ -34,9 +34,10 @@ export function poser(bloc, contenu) {
 
 export const icone = (nom) => html`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-${nom}"/></svg>`;
 
-// Unsplash sait livrer l'image à la bonne taille. Toute autre adresse est utilisée telle quelle.
+// Unsplash et TMDB savent livrer l'image à la bonne taille. Toute autre adresse est utilisée telle quelle.
 export function photo(adresse, largeur, hauteur) {
   const u = new URL(adresse, document.baseURI);
+  if (u.hostname === 'image.tmdb.org') u.pathname = u.pathname.replace(/^\/t\/p\/\w+/, largeur > 780 ? '/t/p/w1280' : '/t/p/w780');
   if (u.hostname === 'images.unsplash.com') u.search = new URLSearchParams({ w: largeur, h: hauteur, fit: 'crop', auto: 'format', q: 75 });
   return u.href;
 }

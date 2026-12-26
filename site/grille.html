@@ -36,6 +36,7 @@
   <div class="page__tete">
     <h1 class="titre-section flotte">La grille</h1>
     <p class="exemple" data-exemple>Programmes et horaires d’exemple.</p>
+    <p class="exemple" data-perime role="status" hidden>Les programmes n’ont pas pu être mis à jour : certaines informations manquent.</p>
   </div>
   <div class="filtres" id="creneaux" role="group" aria-label="Choisir l’heure"></div>
   <div class="filtres" id="genres" role="group" aria-label="Filtrer les programmes"></div>
@@ -45,6 +46,11 @@
 
 <footer class="pied">
   <p class="texte revele">Ce guide n’héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
+  <div class="sources" data-reel hidden>
+    <p class="sources__titre">Sources</p>
+    <a class="lien" href="https://www.themoviedb.org/" target="_blank" rel="noopener" data-images hidden>Images : TMDB</a>
+    <a class="lien" href="https://xmltvfr.fr/" target="_blank" rel="noopener">Programmes : XML TV Fr</a>
+  </div>
   <p><a class="lien" href="a-propos.html">À propos, crédits et mentions légales <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></p>
 </footer>
 

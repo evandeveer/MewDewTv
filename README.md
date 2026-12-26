@@ -21,11 +21,33 @@ Puis ouvrir http://localhost:8000.
 | Dossier | Contenu |
 |---------|---------|
 | `site/*.html` | Une page par rubrique. L'en-tête et le pied de page sont recopiés dans chacune. |
-| `site/donnees/programmes.json` | Toutes les chaînes et tous les programmes. |
+| `site/donnees/programmes.json` | Les chaînes, et des programmes d'exemple. |
+| `outils/programmes.py` | Remplace les exemples par les vrais programmes, au moment de la mise en ligne. |
 | `site/css/style.css` | La charte, puis les compléments. |
 | `site/js/` | Un fichier par page, plus les parties communes (heure, favoris, fiche, recherche). |
 
 Chaque push met `site/` en ligne (`.github/workflows/pages.yml`).
+
+## Les vrais programmes
+
+À chaque mise en ligne, et deux fois par jour depuis la branche `main`, `outils/programmes.py` fabrique le vrai fichier des programmes. Il n'est pas enregistré dans le dépôt.
+
+| Source | Ce qu'on y prend | Conditions |
+|--------|------------------|------------|
+| [XML TV Fr](https://xmltvfr.fr/) | Titres, genres, horaires | [Réutilisables](https://github.com/racacax/XML-TV-Fr/issues/223), avec une mention dans « À propos ». Ses résumés et ses images sont protégés : le script ne les lit pas. |
+| [TMDB](https://www.themoviedb.org/) | Images et résumés | [Usage non commercial](https://www.themoviedb.org/api-terms-of-use), avec le logo et la phrase présents dans « À propos ». Pas de publicité ni de revenu sans leur accord écrit. |
+
+**Activer les images.** Créer un compte sur TMDB, demander une clé (Paramètres, puis API), puis l'ajouter dans GitHub : Settings, Secrets and variables, Actions, New repository secret, nom `TMDB_TOKEN`. Ne jamais l'écrire dans un fichier du dépôt. Sans clé, le guide fonctionne, sans images.
+
+**Si XML TV Fr ne répond pas**, le site garde les derniers programmes reçus. Le fichier couvre environ une semaine.
+
+**Si le dépôt ne bouge pas pendant 60 jours**, GitHub coupe la mise à jour automatique. Elle se réactive dans l'onglet Actions.
+
+Essayer sur son ordinateur (remplace les exemples, à ne pas commiter) :
+
+```bash
+python3 outils/programmes.py site/donnees/programmes.json
+```
 
 ## Le fichier des programmes
 
@@ -33,7 +55,7 @@ Chaque push met `site/` en ligne (`.github/workflows/pages.yml`).
 {
   "exemple": true,
   "chaines": [
-    { "id": "arte", "nom": "Arte", "categorie": "Culture", "lien": "https://www.arte.tv/fr/", "abonnement": false }
+    { "id": "arte", "nom": "Arte", "xmltv": "Arte.fr", "categorie": "Culture", "lien": "https://www.arte.tv/fr/", "abonnement": false }
   ],
   "programmes": [
     {
@@ -46,6 +68,7 @@ Chaque push met `site/` en ligne (`.github/workflows/pages.yml`).
 ```
 
 - `exemple` : `true` affiche partout que les programmes sont inventés. À passer à `false` seulement avec de vraies données.
+- `xmltv` : le nom de la chaîne chez XML TV Fr. Sans lui, la chaîne n'a pas de vrais programmes.
 - `debut` et `fin` : `"20:15"` se répète chaque jour, pour les exemples. Pour de vrais programmes, écrire la date : `"2026-12-26T20:15"`, à l'heure de Paris.
 - Sans `debut`, le site affiche « Horaire non communiqué ». Sans `fin`, il prend le début du programme suivant.
 - `genre` : `film`, `série`, `documentaire`, `reportage`, `sport`, `jeunesse`, `journal`, `météo`, `débat`, `divertissement`, `jeu`, `magazine` ou `musique`. Un autre genre s'affiche, mais n'apparaît dans aucun filtre.

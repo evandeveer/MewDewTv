@@ -47,20 +47,24 @@
     <section class="bloc-texte revele" aria-labelledby="programmes">
       <h2 class="titre-section" id="programmes">Les programmes</h2>
       <p class="texte" data-exemple>Les programmes affichés aujourd’hui sont des exemples. Les titres, les résumés et les horaires sont inventés, et se répètent chaque jour. Ne les utilisez pas pour prévoir votre soirée.</p>
-      <p class="texte">Quand le guide sera relié à de vrais programmes, leur source sera citée ici.</p>
+      <p class="texte" data-exemple>Quand le guide sera relié à de vrais programmes, leur source sera citée ici.</p>
+      <p class="texte" data-reel hidden>Les titres, les genres et les horaires viennent du projet <a href="https://xmltvfr.fr/" target="_blank" rel="noopener">XML TV Fr</a>. Ils sont mis à jour chaque nuit. Dernière mise à jour : <span data-maj></span>.</p>
+      <p class="texte" data-reel hidden>Une chaîne peut changer son programme au dernier moment. En cas de doute, son site officiel a raison.</p>
     </section>
 
     <section class="bloc-texte revele" aria-labelledby="donnees">
       <h2 class="titre-section" id="donnees">Votre liste et vos données</h2>
       <p class="texte">Vos favoris sont enregistrés dans votre navigateur, et nulle part ailleurs. Il n’y a ni compte, ni cookie, ni mesure d’audience. Pour tout effacer, videz les données du site dans votre navigateur.</p>
-      <p class="texte">Pour afficher les pages, votre appareil contacte GitHub, qui héberge le site, et Unsplash, qui fournit les photos. Ces deux services reçoivent donc votre adresse IP.</p>
+      <p class="texte">Pour afficher les pages, votre appareil contacte GitHub, qui héberge le site<span data-exemple>, et Unsplash, qui fournit les photos</span><span data-images hidden>, et TMDB, qui fournit les images</span>. Chaque service contacté reçoit votre adresse IP.</p>
     </section>
 
     <section class="bloc-texte revele" aria-labelledby="credits">
       <h2 class="titre-section" id="credits">Crédits</h2>
       <dl class="credits">
-        <dt>Photos d’exemple</dt>
-        <dd><a href="https://unsplash.com/photos/phIFdC6lA4E" target="_blank" rel="noopener">Benjamin Voros</a> (montagne étoilée), <a href="https://unsplash.com/photos/KMn4VEeEPR8" target="_blank" rel="noopener">Sean Oulashin</a> (plage), <a href="https://unsplash.com/photos/Q1p7bh3SHj8" target="_blank" rel="noopener">NASA</a> (Terre), <a href="https://unsplash.com/photos/sp-p7uuT0tw" target="_blank" rel="noopener">Sebastian Unrau</a> (forêt) et <a href="https://unsplash.com/photos/FO7JIlwjOtU" target="_blank" rel="noopener">Alexandre Debiève</a> (circuit). Ces photos et celle de cuisine viennent d’<a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>, sous <a href="https://unsplash.com/license" target="_blank" rel="noopener">licence Unsplash</a>.</dd>
+        <dt data-images hidden>Images et résumés</dt>
+        <dd data-images hidden><a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. <span lang="en">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</span> (Ce site utilise TMDB et ses API, mais TMDB ne l’a ni approuvé, ni certifié.)<img class="logo-tmdb" src="images/tmdb.svg" alt="Logo de TMDB" width="123" height="16" loading="lazy"></dd>
+        <dt data-exemple>Photos d’exemple</dt>
+        <dd data-exemple><a href="https://unsplash.com/photos/phIFdC6lA4E" target="_blank" rel="noopener">Benjamin Voros</a> (montagne étoilée), <a href="https://unsplash.com/photos/KMn4VEeEPR8" target="_blank" rel="noopener">Sean Oulashin</a> (plage), <a href="https://unsplash.com/photos/Q1p7bh3SHj8" target="_blank" rel="noopener">NASA</a> (Terre), <a href="https://unsplash.com/photos/sp-p7uuT0tw" target="_blank" rel="noopener">Sebastian Unrau</a> (forêt) et <a href="https://unsplash.com/photos/FO7JIlwjOtU" target="_blank" rel="noopener">Alexandre Debiève</a> (circuit). Ces photos et celle de cuisine viennent d’<a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>, sous <a href="https://unsplash.com/license" target="_blank" rel="noopener">licence Unsplash</a>.</dd>
         <dt>Effets d’animation</dt>
         <dd>Inspirés du catalogue <a href="https://vue-bits.dev/" target="_blank" rel="noopener">vue-bits</a> de David Haz (licence MIT avec Commons Clause), et réécrits en CSS et JavaScript pour ce site.</dd>
         <dt>Police</dt>
@@ -87,6 +91,11 @@
 
 <footer class="pied">
   <p class="texte revele">Ce guide n’héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
+  <div class="sources" data-reel hidden>
+    <p class="sources__titre">Sources</p>
+    <a class="lien" href="https://www.themoviedb.org/" target="_blank" rel="noopener" data-images hidden>Images : TMDB</a>
+    <a class="lien" href="https://xmltvfr.fr/" target="_blank" rel="noopener">Programmes : XML TV Fr</a>
+  </div>
   <p><a class="lien" href="a-propos.html">À propos, crédits et mentions légales <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></p>
 </footer>
 

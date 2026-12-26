@@ -25,6 +25,7 @@ function dessiner(p, guide, t) {
       ${abonnement(p.chaine)}
       <div class="fiche__actions">${boutonOfficiel(p, 'btn--violet')}${coeurProgramme(p, 'Ma liste')}</div>
       ${guide.exemple && html`<p class="fiche__exemple">Programme d’exemple : ce titre et cet horaire sont inventés.</p>`}
+      ${guide.images && (p.image || p.resume) && html`<p class="fiche__exemple">Photo et résumé : ${guide.images}.</p>`}
     </div>`;
 }
 

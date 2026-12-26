@@ -7,11 +7,11 @@ const chaines = document.querySelector('#chaines .rangee');
 const titreChaines = document.querySelector('#chaines .titre-section');
 const soir = document.querySelector('#soir');
 
-// À la une : le plus long programme en cours qui a une photo.
+// À la une : de préférence un programme avec une photo, d'un genre connu, sur une chaîne gratuite. À égalité, le plus long.
 function choisirUne(guide, t) {
-  const actuels = guide.chaines.map((c) => guide.actuel(c.id, t)).filter(Boolean);
-  const avecPhoto = actuels.filter((p) => p.image);
-  return (avecPhoto.length ? avecPhoto : actuels).sort((a, b) => (b.fin - b.debut) - (a.fin - a.debut))[0];
+  const note = (p) => (p.image ? 4 : 0) + (p.categorie ? 2 : 0) + (p.chaine.abonnement ? 0 : 1);
+  return guide.chaines.map((c) => guide.actuel(c.id, t)).filter(Boolean)
+    .sort((a, b) => note(b) - note(a) || (b.fin - b.debut) - (a.fin - a.debut))[0];
 }
 
 function dessinerUne(p, t) {
@@ -24,7 +24,7 @@ function dessinerUne(p, t) {
       <div class="hero__ligne"><span class="direct">En ce moment</span><strong>${p.chaine.nom}</strong><span class="info">${p.genre.replace(/^./, (c) => c.toUpperCase())}</span></div>
       <h1 class="titre-hero">${p.titre.split(' ').map((m, i) => html`${i > 0 && ' '}<span class="mot" style="--i:${i}">${m}</span>`)}</h1>
       <div class="hero__temps info"><span class="heure">${heure(p.debut)}</span>${progression(p, t)}${reste(p.fin, t)}</div>
-      <p class="texte revele">${p.resume}</p>
+      ${p.resume && html`<p class="texte revele">${p.resume}</p>`}
       ${abonnement(p.chaine)}
       <div class="hero__ligne">${boutonOfficiel(p, 'btn--principal')}${coeurProgramme(p, 'Ma liste')}</div>
     </div>`);

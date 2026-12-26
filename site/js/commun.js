@@ -1,5 +1,5 @@
 // Comportements de toutes les pages : barre du haut, apparitions, lumières, horloge.
-import { MINUTE, charger, perime } from './donnees.js';
+import { MINUTE, charger, heure, jour, perime } from './donnees.js';
 import { majRecherche } from './recherche.js';
 import { majFiche } from './fiche.js';
 import { html, observer, rafraichir } from './rendu.js';
@@ -39,6 +39,18 @@ if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion
   document.documentElement.addEventListener('pointerleave', relacher);
 }
 
+/* ---------- Sources ---------- */
+
+// Chaque texte dit d'où viennent les données affichées : exemples, vrais programmes, images.
+function annoncerSources(guide) {
+  const montrer = (choix, oui) => document.querySelectorAll(choix).forEach((el) => { el.hidden = !oui; });
+  montrer('[data-exemple]', guide.exemple);
+  montrer('[data-reel]', !guide.exemple);
+  montrer('[data-images]', !guide.exemple && guide.images);
+  document.querySelectorAll('[data-maj]').forEach((el) => { el.textContent = guide.maj ? `${jour(guide.maj)} à ${heure(guide.maj)}` : 'date inconnue'; });
+  montrer('[data-perime]', !guide.exemple && guide.fin < Date.now());
+}
+
 /* ---------- Horloge ---------- */
 
 // `afficher(guide, t)` dessine la page. Il est rappelé quand un programme commence ou finit ;
@@ -52,7 +64,7 @@ export async function demarrer(afficher = () => {}) {
   async function avancer() {
     clearTimeout(minuteur);
     const t = Date.now();
-    if (perime(guide, t)) guide = await charger(t);
+    if (perime(guide, t)) { guide = await charger(t); annoncerSources(guide); }
     const nouveau = signature(t);
     if (nouveau !== etat) { etat = nouveau; afficher(guide, t); majRecherche(guide); majFiche(guide); }
     rafraichir(t);
@@ -67,7 +79,7 @@ export async function demarrer(afficher = () => {}) {
     document.querySelector('.etat .btn').addEventListener('click', () => location.reload());
     return;
   }
-  document.querySelectorAll('[data-exemple]').forEach((el) => { el.hidden = !guide.exemple; });
+  annoncerSources(guide);
   await avancer();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) avancer(); });
 }

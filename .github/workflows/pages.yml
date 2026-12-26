@@ -1,9 +1,14 @@
 name: Publier le site
 
 # Chaque push met en ligne le dossier site/. Le dernier push gagne, quelle que soit la branche.
+# Deux fois par jour, le site de la branche main est republié avec les programmes à jour.
 on:
   push:
     branches: [main, 'claude/*']
+  schedule:
+    # Heure UTC. XML TV Fr termine son fichier vers 3 h, heure française. Le second passage rattrape un raté.
+    - cron: '23 3 * * *'
+    - cron: '23 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,10 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Récupérer les vrais programmes
+        run: python3 outils/programmes.py site/donnees/programmes.json
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }} # facultatif : sans cette clé, le guide n'a pas d'images
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
