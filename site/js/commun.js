@@ -1,5 +1,6 @@
 // Comportements de toutes les pages : barre du haut, apparitions, lumières, horloge.
 import { MINUTE, charger, perime } from './donnees.js';
+import { majRecherche } from './recherche.js';
 import { majFiche } from './fiche.js';
 import { html, observer, rafraichir } from './rendu.js';
 
@@ -53,7 +54,7 @@ export async function demarrer(afficher = () => {}) {
     const t = Date.now();
     if (perime(guide, t)) guide = await charger(t);
     const nouveau = signature(t);
-    if (nouveau !== etat) { etat = nouveau; afficher(guide, t); majFiche(guide); }
+    if (nouveau !== etat) { etat = nouveau; afficher(guide, t); majRecherche(guide); majFiche(guide); }
     rafraichir(t);
     minuteur = setTimeout(avancer, MINUTE - (Date.now() % MINUTE) + 50);
   }

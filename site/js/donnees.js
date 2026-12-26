@@ -127,6 +127,9 @@ class Guide {
       });
       this.grilles.set(id, propre);
     }
+    this.passages = new Map(); // tous les passages d'un même programme, du plus ancien au plus récent
+    for (const p of this.programmes) this.passages.set(p.cle, [...(this.passages.get(p.cle) ?? []), p]);
+    for (const liste of this.passages.values()) liste.sort((a, b) => a.debut - b.debut);
   }
 
   ajouter(p, chaine, debut, fin) {
@@ -147,7 +150,7 @@ class Guide {
 
   // Passage en cours, sinon le prochain, sinon le dernier connu.
   passage(cle, t) {
-    const tous = this.programmes.filter((p) => p.cle === cle).sort((a, b) => a.debut - b.debut);
+    const tous = this.passages.get(cle) ?? [];
     return tous.find((p) => p.fin == null || p.fin > t) ?? tous.at(-1);
   }
   programme(id, t) { return this.programmes.find((p) => p.id === id) ?? this.passage(id.split('/').slice(0, 2).join('/'), t); }
