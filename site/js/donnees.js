@@ -55,7 +55,7 @@ export function quand(p, t) {
 export const simplifier = (texte) => String(texte).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
 const identifiant = (texte) => simplifier(texte).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'programme';
 
-const CATEGORIES = {
+export const CATEGORIES = {
   Cinéma: ['film'],
   Séries: ['série'],
   Documentaires: ['documentaire', 'reportage'],

@@ -1,14 +1,11 @@
 import { demarrer } from './commun.js';
 import { boutonOfficiel, abonnement, carte, coeurProgramme, html, photo, poser, progression, reste, heure, tuile } from './rendu.js';
 import { estFavori } from './favoris.js';
-import { instantParis, lireParis } from './donnees.js';
-import { lignes, tableau } from './tableau.js';
 
 const une = document.querySelector('#une');
 const chaines = document.querySelector('#chaines .rangee');
 const titreChaines = document.querySelector('#chaines .titre-section');
 const soir = document.querySelector('#soir');
-const grille = document.querySelector('#grille .grille');
 
 // À la une : le plus long programme en cours qui a une photo.
 function choisirUne(guide, t) {
@@ -45,8 +42,4 @@ demarrer((guide, t) => {
   const choix = [...soiree.filter((p) => p.image), ...soiree.filter((p) => !p.image)].slice(0, 5);
   soir.hidden = !choix.length;
   poser(soir.querySelector('.vitrine'), html`${choix.map((p, i) => carte(p, t, { i, taille: i ? [640, 360] : [1100, 760] }))}`);
-
-  const { year, month, day } = lireParis(t);
-  const debut = instantParis(year, month, day, 20 * 60);
-  poser(grille, tableau(lignes(guide, guide.chaines, debut, t), debut, t));
 });

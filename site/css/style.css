@@ -344,6 +344,22 @@ html { scroll-behavior: smooth; }
 .grille__prog--vide { background: none; }
 .grille__prog--vide:hover { border-color: transparent; background: none; }
 
+/* Pages intérieures */
+.page__tete { margin: calc(var(--nav-h) + 24px) 0 12px; }
+.page__tete .titre-section { padding-inline: var(--gouttiere); }
+.page__tete .exemple { margin-top: 4px; }
+.filtres .btn-icone { flex: none; }
+.etat-ligne { min-height: 20px; margin: 0 var(--gouttiere) 12px; }
+.vide { padding: 32px 20px; }
+
+/* Le titre reste lisible quand la grille défile de côté : il glisse dans sa case, à droite du nom de la chaîne */
+.grille__prog > * { position: sticky; left: calc(var(--col) + 12px); justify-self: start; max-width: 100%; }
+
+/* Grille filtrée : les autres genres restent lisibles, mais en retrait */
+.grille__prog.is-hors { border-color: transparent; background: none; color: var(--text-tertiary); }
+.grille__prog.is-hors .info { color: var(--text-tertiary); }
+.grille__prog.is-hors:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+
 /* Fiche d'un programme */
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .fiche {

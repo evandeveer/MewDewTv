@@ -21,7 +21,7 @@
     <nav aria-label="Principale">
       <ul class="nav__liens">
         <li><a class="nav__lien" href="index.html" aria-current="page">Accueil</a></li>
-        <li><a class="nav__lien" href="index.html#grille">Grille</a></li>
+        <li><a class="nav__lien" href="grille.html">Grille</a></li>
         <li><a class="nav__lien" href="index.html#chaines">Chaînes</a></li>
         <li><a class="nav__lien" href="index.html#soir">Ce soir</a></li>
       </ul>
@@ -36,18 +36,13 @@
   <p class="exemple" data-exemple>Programmes, horaires et photos d’exemple : le guide n’est pas encore relié aux vrais programmes.</p>
 
   <section class="section" id="chaines">
-    <div class="section__tete"><h2 class="titre-section flotte">Les chaînes en ce moment</h2><a class="lien" href="#grille">Toute la grille <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></div>
+    <div class="section__tete"><h2 class="titre-section flotte">Les chaînes en ce moment</h2><a class="lien" href="grille.html">Toute la grille <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></div>
     <div class="rangee" tabindex="0" role="region" aria-label="Chaînes"></div>
   </section>
 
   <section class="section" id="soir">
-    <div class="section__tete"><h2 class="titre-section flotte">Ce soir à la télé</h2><a class="lien" href="#grille">Toute la soirée <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></div>
+    <div class="section__tete"><h2 class="titre-section flotte">Ce soir à la télé</h2><a class="lien" href="grille.html?creneau=soir">Toute la soirée <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></div>
     <div class="vitrine"></div>
-  </section>
-
-  <section class="section" id="grille">
-    <div class="section__tete"><h2 class="titre-section flotte">La grille de la soirée</h2></div>
-    <div class="grille" tabindex="0" role="region" aria-label="Grille des programmes de 20 h à 23 h"></div>
   </section>
 </main>
 
@@ -57,7 +52,7 @@
 
 <nav class="onglets" aria-label="Onglets">
   <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-maison"/></svg>Accueil</a>
-  <a href="index.html#grille"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-grille"/></svg>Grille</a>
+  <a href="grille.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-grille"/></svg>Grille</a>
   <a href="index.html#chaines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-tele"/></svg>Chaînes</a>
   <a href="index.html#soir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-lune"/></svg>Ce soir</a>
 </nav>
