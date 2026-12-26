@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0613">
+<title>Ma liste, MewDew TV</title>
+<meta name="description" content="Vos chaînes et vos programmes favoris, gardés dans votre navigateur.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="polices/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/ma-liste.js"></script>
+</head>
+<body>
+<div class="aurore" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav__barre contenu">
+    <a class="marque" href="index.html" aria-label="MewDew TV, accueil">MEWDEW<span>TV</span></a>
+    <nav aria-label="Principale">
+      <ul class="nav__liens">
+        <li><a class="nav__lien" href="index.html">Accueil</a></li>
+        <li><a class="nav__lien" href="grille.html">Grille</a></li>
+        <li><a class="nav__lien" href="chaines.html">Chaînes</a></li>
+        <li><a class="nav__lien" href="ma-liste.html" aria-current="page">Ma liste</a></li>
+        <li><a class="nav__lien" href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions"><button class="btn-icone" type="button" aria-label="Rechercher" data-recherche><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-loupe"/></svg></button></div>
+  </div>
+</header>
+
+<main class="contenu">
+  <noscript><p class="etat texte">Le guide a besoin de JavaScript pour afficher les programmes.</p></noscript>
+  <div class="page__tete">
+    <h1 class="titre-section flotte">Ma liste</h1>
+    <p class="exemple">Votre liste reste dans ce navigateur, sans compte. <span data-exemple>Programmes et horaires d’exemple.</span></p>
+    <p class="exemple" id="alerte" role="status" hidden>Ce navigateur refuse d’enregistrer la liste : elle sera perdue à la fermeture de la page.</p>
+  </div>
+  <div id="liste" tabindex="-1"></div>
+</main>
+
+<footer class="pied">
+  <p class="texte revele">Ce guide n’héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
+  <p><a class="lien" href="a-propos.html">À propos, crédits et mentions légales <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></p>
+</footer>
+
+<nav class="onglets" aria-label="Onglets">
+  <a href="index.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-maison"/></svg>Accueil</a>
+  <a href="grille.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-grille"/></svg>Grille</a>
+  <a href="chaines.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-tele"/></svg>Chaînes</a>
+  <a href="ma-liste.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-coeur"/></svg>Ma liste</a>
+</nav>
+</body>
+</html>

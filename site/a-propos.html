@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0613">
+<title>À propos, MewDew TV</title>
+<meta name="description" content="Le rôle du guide, les crédits et les mentions légales.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="polices/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/a-propos.js"></script>
+</head>
+<body>
+<div class="aurore" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav__barre contenu">
+    <a class="marque" href="index.html" aria-label="MewDew TV, accueil">MEWDEW<span>TV</span></a>
+    <nav aria-label="Principale">
+      <ul class="nav__liens">
+        <li><a class="nav__lien" href="index.html">Accueil</a></li>
+        <li><a class="nav__lien" href="grille.html">Grille</a></li>
+        <li><a class="nav__lien" href="chaines.html">Chaînes</a></li>
+        <li><a class="nav__lien" href="ma-liste.html">Ma liste</a></li>
+        <li><a class="nav__lien" href="a-propos.html" aria-current="page">À propos</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions"><button class="btn-icone" type="button" aria-label="Rechercher" data-recherche><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-loupe"/></svg></button></div>
+  </div>
+</header>
+
+<main class="contenu">
+  <noscript><p class="etat texte">Le guide a besoin de JavaScript pour afficher les programmes.</p></noscript>
+  <div class="page__tete">
+    <h1 class="titre-section flotte">À propos</h1>
+  </div>
+  <div class="page__texte">
+    <section class="bloc-texte revele" aria-labelledby="role">
+      <h2 class="titre-section" id="role">Le rôle du site</h2>
+      <p class="texte">MewDew TV est un guide : il montre ce qui passe à la télévision française, en ce moment et ce soir. Pour regarder un programme, le guide ouvre le site officiel de la chaîne.</p>
+      <p class="texte">Le site n’héberge aucune vidéo, ne diffuse aucune chaîne et ne renvoie vers aucune diffusion non officielle. Certaines chaînes demandent un compte ou un abonnement : cela se passe chez elles.</p>
+      <p class="texte">Les noms des chaînes appartiennent à leurs propriétaires. Le guide n’est lié à aucune d’elles.</p>
+    </section>
+
+    <section class="bloc-texte revele" aria-labelledby="programmes">
+      <h2 class="titre-section" id="programmes">Les programmes</h2>
+      <p class="texte" data-exemple>Les programmes affichés aujourd’hui sont des exemples. Les titres, les résumés et les horaires sont inventés, et se répètent chaque jour. Ne les utilisez pas pour prévoir votre soirée.</p>
+      <p class="texte">Quand le guide sera relié à de vrais programmes, leur source sera citée ici.</p>
+    </section>
+
+    <section class="bloc-texte revele" aria-labelledby="donnees">
+      <h2 class="titre-section" id="donnees">Votre liste et vos données</h2>
+      <p class="texte">Vos favoris sont enregistrés dans votre navigateur, et nulle part ailleurs. Il n’y a ni compte, ni cookie, ni mesure d’audience. Pour tout effacer, videz les données du site dans votre navigateur.</p>
+      <p class="texte">Pour afficher les pages, votre appareil contacte GitHub, qui héberge le site, et Unsplash, qui fournit les photos. Ces deux services reçoivent donc votre adresse IP.</p>
+    </section>
+
+    <section class="bloc-texte revele" aria-labelledby="credits">
+      <h2 class="titre-section" id="credits">Crédits</h2>
+      <dl class="credits">
+        <dt>Photos d’exemple</dt>
+        <dd><a href="https://unsplash.com/photos/phIFdC6lA4E" target="_blank" rel="noopener">Benjamin Voros</a> (montagne étoilée), <a href="https://unsplash.com/photos/KMn4VEeEPR8" target="_blank" rel="noopener">Sean Oulashin</a> (plage), <a href="https://unsplash.com/photos/Q1p7bh3SHj8" target="_blank" rel="noopener">NASA</a> (Terre), <a href="https://unsplash.com/photos/sp-p7uuT0tw" target="_blank" rel="noopener">Sebastian Unrau</a> (forêt) et <a href="https://unsplash.com/photos/FO7JIlwjOtU" target="_blank" rel="noopener">Alexandre Debiève</a> (circuit). Ces photos et celle de cuisine viennent d’<a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>, sous <a href="https://unsplash.com/license" target="_blank" rel="noopener">licence Unsplash</a>.</dd>
+        <dt>Effets d’animation</dt>
+        <dd>Inspirés du catalogue <a href="https://vue-bits.dev/" target="_blank" rel="noopener">vue-bits</a> de David Haz (licence MIT avec Commons Clause), et réécrits en CSS et JavaScript pour ce site.</dd>
+        <dt>Police</dt>
+        <dd><a href="https://github.com/JulietaUla/Montserrat" target="_blank" rel="noopener">Montserrat</a>, par The Montserrat Project Authors, sous <a href="polices/montserrat-licence-OFL.txt">licence SIL Open Font 1.1</a>.</dd>
+      </dl>
+    </section>
+
+    <!-- À compléter par l'éditeur du site. Remplacer chaque <span class="a-completer">…</span> par l'information. -->
+    <section class="bloc-texte revele" aria-labelledby="mentions-legales">
+      <h2 class="titre-section" id="mentions-legales">Mentions légales</h2>
+      <dl class="credits">
+        <dt>Éditeur du site</dt>
+        <dd><span class="a-completer">À compléter : nom ou raison sociale</span></dd>
+        <dt>Directeur ou directrice de la publication</dt>
+        <dd><span class="a-completer">À compléter</span></dd>
+        <dt>Contact</dt>
+        <dd><span class="a-completer">À compléter : adresse e-mail ou formulaire</span></dd>
+        <dt>Hébergeur</dt>
+        <dd>GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer class="pied">
+  <p class="texte revele">Ce guide n’héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
+  <p><a class="lien" href="a-propos.html">À propos, crédits et mentions légales <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></p>
+</footer>
+
+<nav class="onglets" aria-label="Onglets">
+  <a href="index.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-maison"/></svg>Accueil</a>
+  <a href="grille.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-grille"/></svg>Grille</a>
+  <a href="chaines.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-tele"/></svg>Chaînes</a>
+  <a href="ma-liste.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-coeur"/></svg>Ma liste</a>
+</nav>
+</body>
+</html>
