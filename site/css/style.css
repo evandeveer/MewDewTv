@@ -316,4 +316,47 @@ html { scroll-behavior: smooth; }
   .onglets svg { width: 20px; height: 20px; }
 }
 
+/* ---------- Compléments au socle de DESIGN.md, avec les mêmes variables ---------- */
+
+[hidden] { display: none !important; }
 .exemple { margin: 12px var(--gouttiere) 0; color: var(--text-tertiary); font-size: 13px; }
+.etat { display: grid; justify-items: start; gap: 16px; margin: calc(var(--nav-h) + 24px) var(--gouttiere); }
+.progression { display: block; }
+
+/* À la une : la hauteur suit le texte quand l'écran est très bas */
+.hero { min-height: max-content; background: linear-gradient(160deg, var(--halo), var(--surface)); }
+.hero__corps { min-width: 0; }
+.hero .titre-hero { overflow-wrap: anywhere; }
+
+/* Sans photo, ou si elle ne charge pas : le nom de la chaîne sur la plaque violette */
+.carte__plaque {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
+  background: radial-gradient(110% 90% at 50% 0%, rgb(var(--accent-rgb) / .34), transparent 70%), linear-gradient(160deg, var(--surface-alt), var(--surface));
+  font-size: clamp(17px, 1.6vw, 24px); font-weight: 800; letter-spacing: -.02em; text-align: center;
+}
+.carte__media img { position: relative; }
+.carte__infos { display: flex; flex-wrap: wrap; gap: 0 14px; }
+
+.chaine__infos { display: grid; gap: 8px; min-width: 0; }
+.chaine__infos .info { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chaine__plaque .etiquette { position: absolute; bottom: 6px; left: 50%; height: 20px; padding: 0 8px; transform: translateX(-50%); font-size: 11px; letter-spacing: 0; }
+
+.grille__prog--vide { background: none; }
+.grille__prog--vide:hover { border-color: transparent; background: none; }
+
+/* Fiche d'un programme */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.fiche {
+  width: min(640px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: var(--r-l); background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border), var(--ombre-carte);
+}
+.fiche[open] { animation: monte var(--t-moyen) var(--ease-out); }
+.fiche::backdrop { background: rgb(var(--noir-rgb) / .72); }
+.fiche .carte__media { border-radius: 0; box-shadow: none; }
+.fiche__fermer { position: absolute; top: 8px; right: 8px; z-index: 3; background: rgb(var(--bg-rgb) / .7); }
+.fiche__fermer:hover { background: var(--surface-hover); }
+.fiche__corps { display: grid; gap: 16px; padding: 20px; }
+.fiche__temps { display: grid; gap: 8px; }
+.fiche__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.fiche .btn { flex: 1 1 auto; white-space: normal; }
+.fiche__exemple { color: var(--text-tertiary); font-size: 13px; }

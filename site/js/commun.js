@@ -1,32 +1,72 @@
-document.querySelectorAll('[data-mots]').forEach((t) => {
-  const mots = t.textContent.split(' ');
-  t.replaceChildren(...mots.flatMap((m, i) => {
-    const s = document.createElement('span');
-    s.className = 'mot'; s.style.setProperty('--i', i); s.textContent = m;
-    return i ? [' ', s] : [s];
-  }));
-});
-const vu = new IntersectionObserver((entrees) => {
-  for (const e of entrees) if (e.isIntersecting) { e.target.classList.add('is-vu'); vu.unobserve(e.target); }
-}, { threshold: .15 });
-document.querySelectorAll('.flotte, .revele').forEach((el) => vu.observe(el));
+// Comportements de toutes les pages : barre du haut, apparitions, lumières, horloge.
+import { MINUTE, charger, perime } from './donnees.js';
+import { majFiche } from './fiche.js';
+import { html, observer, rafraichir } from './rendu.js';
 
 const nav = document.querySelector('.nav');
 const majNav = () => nav.classList.toggle('is-defile', scrollY > 40);
 addEventListener('scroll', majNav, { passive: true });
 majNav();
+observer(document);
 
-document.querySelectorAll('.puce').forEach((p, _, toutes) => p.addEventListener('click', () => toutes.forEach((x) => x.setAttribute('aria-pressed', x === p))));
-document.querySelectorAll('.chaine .btn-icone, .hero .btn--verre').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+// Une photo qui ne charge pas laisse voir la plaque avec le nom de la chaîne.
+document.addEventListener('error', (e) => { if (e.target.matches?.('.carte__media img, .hero__image')) e.target.remove(); }, true);
+
 if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const suivre = (el, agir, fin) => {
-    let image = 0;
-    el.addEventListener('pointermove', (e) => {
-      if (image) return;
-      image = requestAnimationFrame(() => { image = 0; const r = el.getBoundingClientRect(); agir(e.clientX - r.left, e.clientY - r.top, r); });
+  let image = 0;
+  let aimant = null;
+  const relacher = () => { if (aimant) aimant.style.translate = ''; aimant = null; };
+  document.addEventListener('pointermove', (e) => {
+    if (image) return;
+    image = requestAnimationFrame(() => {
+      image = 0;
+      const media = e.target.closest?.('.carte__media');
+      if (media) {
+        const r = media.getBoundingClientRect();
+        media.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        media.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }
+      const bouton = e.target.closest?.('[data-aimant]');
+      if (bouton !== aimant) relacher();
+      if (bouton) {
+        const r = bouton.getBoundingClientRect();
+        aimant = bouton;
+        bouton.style.translate = `${(e.clientX - r.left - r.width / 2) * .12}px ${(e.clientY - r.top - r.height / 2) * .2}px`;
+      }
     });
-    if (fin) el.addEventListener('pointerleave', () => { cancelAnimationFrame(image); image = 0; fin(); });
-  };
-  document.querySelectorAll('.carte__media').forEach((m) => suivre(m, (x, y) => { m.style.setProperty('--mx', x + 'px'); m.style.setProperty('--my', y + 'px'); }));
-  document.querySelectorAll('[data-aimant]').forEach((b) => suivre(b, (x, y, r) => { b.style.translate = `${(x - r.width / 2) * .12}px ${(y - r.height / 2) * .2}px`; }, () => { b.style.translate = ''; }));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', relacher);
+}
+
+/* ---------- Horloge ---------- */
+
+// `afficher(guide, t)` dessine la page. Il est rappelé quand un programme commence ou finit ;
+// entre-temps, seuls les durées, les barres et le trait de l'heure avancent.
+export async function demarrer(afficher = () => {}) {
+  let guide;
+  let minuteur;
+  let etat;
+  const signature = (t) => `${Math.floor(t / (30 * MINUTE))} ${guide.chaines.map((c) => guide.actuel(c.id, t)?.id).join()}`;
+
+  async function avancer() {
+    clearTimeout(minuteur);
+    const t = Date.now();
+    if (perime(guide, t)) guide = await charger(t);
+    const nouveau = signature(t);
+    if (nouveau !== etat) { etat = nouveau; afficher(guide, t); majFiche(guide); }
+    rafraichir(t);
+    minuteur = setTimeout(avancer, MINUTE - (Date.now() % MINUTE) + 50);
+  }
+
+  try {
+    guide = await charger();
+  } catch (erreur) {
+    console.warn(erreur);
+    document.querySelector('main').insertAdjacentHTML('afterbegin', html`<div class="etat" role="alert"><p class="texte">Les programmes n’ont pas pu être chargés. Vérifiez votre connexion, puis réessayez.</p><button class="btn btn--violet" type="button">Réessayer</button></div>`);
+    document.querySelector('.etat .btn').addEventListener('click', () => location.reload());
+    return;
+  }
+  document.querySelectorAll('[data-exemple]').forEach((el) => { el.hidden = !guide.exemple; });
+  await avancer();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) avancer(); });
 }

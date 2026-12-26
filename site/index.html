@@ -4,109 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0613">
-<title>Aperçu de la charte — Guide TV</title>
+<title>MewDew TV, le guide des programmes</title>
+<meta name="description" content="Ce qui passe en ce moment et ce soir à la télévision française, avec un lien vers le site officiel de chaque chaîne.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="polices/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/accueil.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <g id="i-sortie"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></g>
-    <g id="i-coeur"><path d="M12 20s-7-4.6-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.400-9 9-9 9z"/></g>
-    <g id="i-loupe"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g>
-    <g id="i-maison"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></g>
-    <g id="i-grille"><path d="M4 6h16M4 12h10M4 18h16M17 10v4"/></g>
-    <g id="i-tele"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></g>
-    <g id="i-lune"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></g>
-    <g id="i-fleche"><path d="m9 6 6 6-6 6"/></g>
-  </defs>
-</svg>
 <div class="aurore" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav__barre contenu">
-    <a class="marque" href="#accueil" aria-label="Accueil">MEWDEW<span>TV</span></a>
+    <a class="marque" href="#une" aria-label="MewDew TV, accueil">MEWDEW<span>TV</span></a>
     <nav aria-label="Principale">
       <ul class="nav__liens">
-        <li><a class="nav__lien" href="#accueil" aria-current="page">Accueil</a></li>
+        <li><a class="nav__lien" href="#une" aria-current="page">Accueil</a></li>
         <li><a class="nav__lien" href="#grille">Grille</a></li>
         <li><a class="nav__lien" href="#chaines">Chaînes</a></li>
         <li><a class="nav__lien" href="#soir">Ce soir</a></li>
       </ul>
     </nav>
-    <div class="nav__actions"><button class="btn-icone" type="button" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-loupe"/></svg></button></div>
+    <div class="nav__actions"><button class="btn-icone" type="button" aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-loupe"/></svg></button></div>
   </div>
 </header>
 
 <main class="contenu">
-  <section class="hero" id="accueil">
-    <img class="hero__image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1800&amp;h=1100&amp;fit=crop&amp;auto=format&amp;q=75" alt="">
-    <div class="hero__corps">
-      <div class="hero__ligne"><span class="direct">En ce moment</span><strong>Arte</strong><span class="info">Documentaire</span></div>
-      <h1 class="titre-hero" data-mots>Les Nuits du massif</h1>
-      <div class="hero__temps info"><span class="heure">20:15</span><div class="progression" style="--p:30"><i></i></div><span>encore 1 h 03</span></div>
-      <p class="texte revele">Une équipe d'astronomes amateurs passe l'hiver en altitude pour photographier un ciel que les villes ont effacé.</p>
-      <div class="hero__ligne">
-        <a class="btn btn--principal" data-aimant href="https://www.arte.tv/fr/" target="_blank" rel="noopener">Regarder sur arte.tv <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sortie"/></svg></a>
-        <button class="btn btn--verre" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg> Ma liste</button>
-      </div>
-    </div>
-  </section>
-  <p class="exemple">Aperçu de la charte : programmes, horaires et photos d'exemple.</p>
+  <noscript><p class="etat texte">Le guide a besoin de JavaScript pour afficher les programmes.</p></noscript>
+  <section class="hero" id="une" aria-label="À la une"></section>
+  <p class="exemple" data-exemple>Programmes, horaires et photos d’exemple : le guide n’est pas encore relié aux vrais programmes.</p>
 
   <section class="section" id="chaines">
-    <div class="section__tete"><h2 class="titre-section flotte">Vos chaînes en ce moment</h2><a class="lien" href="#grille">Toute la grille <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-fleche"/></svg></a></div>
-    <div class="rangee" tabindex="0" role="region" aria-label="Chaînes">
-<article class="chaine revele" style="--i:0"><a class="chaine__lien" href="https://www.tf1.fr/" target="_blank" rel="noopener" aria-label="TF1, Le journal, sur le site officiel"><span class="chaine__plaque">TF1</span><span><span class="info">Le journal</span><span class="progression" style="--p:93;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : TF1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:1"><a class="chaine__lien" href="https://www.france.tv/france-2/" target="_blank" rel="noopener" aria-label="France 2, Le journal, sur le site officiel"><span class="chaine__plaque">France 2</span><span><span class="info">Le journal</span><span class="progression" style="--p:84;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : France 2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:2"><a class="chaine__lien" href="https://www.m6.fr/" target="_blank" rel="noopener" aria-label="M6, La Colocation, sur le site officiel"><span class="chaine__plaque">M6</span><span><span class="info">La Colocation</span><span class="progression" style="--p:60;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : M6"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:3"><a class="chaine__lien" href="https://www.arte.tv/fr/" target="_blank" rel="noopener" aria-label="Arte, Les Nuits du massif, sur le site officiel"><span class="chaine__plaque">Arte</span><span><span class="info">Les Nuits du massif</span><span class="progression" style="--p:30;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="true" aria-label="Favori : Arte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:4"><a class="chaine__lien" href="https://www.france.tv/france-5/" target="_blank" rel="noopener" aria-label="France 5, Carnets de route, sur le site officiel"><span class="chaine__plaque">France 5</span><span><span class="info">Carnets de route</span><span class="progression" style="--p:65;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : France 5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:5"><a class="chaine__lien" href="https://www.franceinfo.fr/" target="_blank" rel="noopener" aria-label="franceinfo, Le point du soir, sur le site officiel"><span class="chaine__plaque">franceinfo</span><span><span class="info">Le point du soir</span><span class="progression" style="--p:40;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : franceinfo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:6"><a class="chaine__lien" href="https://www.lequipe.fr/tv/" target="_blank" rel="noopener" aria-label="L&#x27;Équipe, Grand angle, sur le site officiel"><span class="chaine__plaque">L&#x27;Équipe</span><span><span class="info">Grand angle</span><span class="progression" style="--p:37;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : L&#x27;Équipe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-<article class="chaine revele" style="--i:6"><a class="chaine__lien" href="https://www.gulli.fr/" target="_blank" rel="noopener" aria-label="Gulli, Les Explorateurs, sur le site officiel"><span class="chaine__plaque">Gulli</span><span><span class="info">Les Explorateurs</span><span class="progression" style="--p:70;display:block;margin-top:8px"><i></i></span></span></a><button class="btn-icone" type="button" aria-pressed="false" aria-label="Favori : Gulli"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coeur"/></svg></button></article>
-    </div>
+    <div class="section__tete"><h2 class="titre-section flotte">Les chaînes en ce moment</h2><a class="lien" href="#grille">Toute la grille <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-fleche"/></svg></a></div>
+    <div class="rangee" tabindex="0" role="region" aria-label="Chaînes"></div>
   </section>
 
   <section class="section" id="soir">
     <div class="section__tete"><h2 class="titre-section flotte">Ce soir à la télé</h2></div>
-    <div class="vitrine">
-<a class="carte revele" style="--i:0" href="https://www.tf1.fr/" target="_blank" rel="noopener"><div class="carte__media"><img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1100&amp;h=760&amp;fit=crop&amp;auto=format&amp;q=75" alt=""><span class="etiquette">21:10</span></div><div class="carte__corps"><h3 class="titre-carte">L&#x27;Appel du large</h3><p class="info">TF1, film</p></div></a>
-<a class="carte revele" style="--i:1" href="https://www.france.tv/france-2/" target="_blank" rel="noopener"><div class="carte__media"><img loading="lazy" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=640&amp;h=360&amp;fit=crop&amp;auto=format&amp;q=75" alt=""><span class="etiquette">20:50</span></div><div class="carte__corps"><h3 class="titre-carte">Mission orbite</h3><p class="info">France 2, série</p></div></a>
-<a class="carte revele" style="--i:2" href="https://www.m6.fr/" target="_blank" rel="noopener"><div class="carte__media"><img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=640&amp;h=360&amp;fit=crop&amp;auto=format&amp;q=75" alt=""><span class="etiquette">21:10</span></div><div class="carte__corps"><h3 class="titre-carte">À table !</h3><p class="info">M6, divertissement</p></div></a>
-<a class="carte revele" style="--i:3" href="https://www.arte.tv/fr/" target="_blank" rel="noopener"><div class="carte__media"><img loading="lazy" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640&amp;h=360&amp;fit=crop&amp;auto=format&amp;q=75" alt=""><span class="etiquette">21:45</span></div><div class="carte__corps"><h3 class="titre-carte">Forêts secrètes</h3><p class="info">Arte, documentaire</p></div></a>
-<a class="carte revele" style="--i:4" href="https://www.france.tv/france-5/" target="_blank" rel="noopener"><div class="carte__media"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=640&amp;h=360&amp;fit=crop&amp;auto=format&amp;q=75" alt=""><span class="etiquette">21:05</span></div><div class="carte__corps"><h3 class="titre-carte">Les Mains dans le code</h3><p class="info">France 5, reportage</p></div></a>
-    </div>
+    <div class="vitrine"></div>
   </section>
 
   <section class="section" id="grille">
     <div class="section__tete"><h2 class="titre-section flotte">La grille de la soirée</h2></div>
-    <div class="filtres" role="group" aria-label="Filtrer les chaînes">
-      <button class="puce" type="button" aria-pressed="true">Toutes</button><button class="puce" type="button" aria-pressed="false">Cinéma</button><button class="puce" type="button" aria-pressed="false">Sport</button><button class="puce" type="button" aria-pressed="false">Jeunesse</button>
-    </div>
-    <div class="grille" tabindex="0" role="region" aria-label="Grille des programmes de 20 h à 23 h">
-      <div class="grille__table" style="--maintenant:.2333">
-        <div class="grille__ligne grille__heures"><div class="grille__chaine"></div><div class="grille__piste"><span class="heure" style="--d:0">20:00</span><span class="heure" style="--d:6">20:30</span><span class="heure" style="--d:12">21:00</span><span class="heure" style="--d:18">21:30</span><span class="heure" style="--d:24">22:00</span><span class="heure" style="--d:30">22:30</span></div></div>
-<div class="grille__ligne"><div class="grille__chaine">TF1</div><div class="grille__piste"><a class="grille__prog is-encours" style="--d:0;--n:9" href="https://www.tf1.fr/" target="_blank" rel="noopener" title="Le journal"><span class="titre-carte">Le journal</span><span class="info heure">20:00</span></a><a class="grille__prog" style="--d:9;--n:5" href="https://www.tf1.fr/" target="_blank" rel="noopener" title="Météo"><span class="titre-carte">Météo</span><span class="info heure">20:45</span></a><a class="grille__prog" style="--d:14;--n:22" href="https://www.tf1.fr/" target="_blank" rel="noopener" title="L&#x27;Appel du large"><span class="titre-carte">L&#x27;Appel du large</span><span class="info heure">21:10</span></a></div></div>
-<div class="grille__ligne"><div class="grille__chaine">France 2</div><div class="grille__piste"><a class="grille__prog is-encours" style="--d:0;--n:10" href="https://www.france.tv/france-2/" target="_blank" rel="noopener" title="Le journal"><span class="titre-carte">Le journal</span><span class="info heure">20:00</span></a><a class="grille__prog" style="--d:10;--n:26" href="https://www.france.tv/france-2/" target="_blank" rel="noopener" title="Mission orbite"><span class="titre-carte">Mission orbite</span><span class="info heure">20:50</span></a></div></div>
-<div class="grille__ligne"><div class="grille__chaine">M6</div><div class="grille__piste"><a class="grille__prog is-encours" style="--d:0;--n:14" href="https://www.m6.fr/" target="_blank" rel="noopener" title="La Colocation"><span class="titre-carte">La Colocation</span><span class="info heure">20:00</span></a><a class="grille__prog" style="--d:14;--n:22" href="https://www.m6.fr/" target="_blank" rel="noopener" title="À table !"><span class="titre-carte">À table !</span><span class="info heure">21:10</span></a></div></div>
-<div class="grille__ligne"><div class="grille__chaine">Arte</div><div class="grille__piste"><a class="grille__prog" style="--d:0;--n:3" href="https://www.arte.tv/fr/" target="_blank" rel="noopener" title="Court"><span class="titre-carte">Court</span><span class="info heure">20:00</span></a><a class="grille__prog is-encours" style="--d:3;--n:18" href="https://www.arte.tv/fr/" target="_blank" rel="noopener" title="Les Nuits du massif"><span class="titre-carte">Les Nuits du massif</span><span class="info heure">20:15</span></a><a class="grille__prog" style="--d:21;--n:15" href="https://www.arte.tv/fr/" target="_blank" rel="noopener" title="Forêts secrètes"><span class="titre-carte">Forêts secrètes</span><span class="info heure">21:45</span></a></div></div>
-<div class="grille__ligne"><div class="grille__chaine">France 5</div><div class="grille__piste"><a class="grille__prog is-encours" style="--d:0;--n:13" href="https://www.france.tv/france-5/" target="_blank" rel="noopener" title="Carnets de route"><span class="titre-carte">Carnets de route</span><span class="info heure">20:00</span></a><a class="grille__prog" style="--d:13;--n:23" href="https://www.france.tv/france-5/" target="_blank" rel="noopener" title="Les Mains dans le code"><span class="titre-carte">Les Mains dans le code</span><span class="info heure">21:05</span></a></div></div>
-        <div class="grille__trait" aria-hidden="true"></div>
-      </div>
-    </div>
+    <div class="grille" tabindex="0" role="region" aria-label="Grille des programmes de 20 h à 23 h"></div>
   </section>
 </main>
 
 <footer class="pied">
-  <p class="texte revele">Ce guide n'héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
+  <p class="texte revele">Ce guide n’héberge et ne diffuse aucune vidéo. Chaque programme se regarde sur le site officiel de sa chaîne.</p>
 </footer>
 
 <nav class="onglets" aria-label="Onglets">
-  <a href="#accueil" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-maison"/></svg>Accueil</a><a href="#grille"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-grille"/></svg>Grille</a><a href="#chaines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tele"/></svg>Chaînes</a><a href="#soir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lune"/></svg>Ce soir</a>
+  <a href="#une" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-maison"/></svg>Accueil</a><a href="#grille"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-grille"/></svg>Grille</a><a href="#chaines"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-tele"/></svg>Chaînes</a><a href="#soir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="images/icones.svg#i-lune"/></svg>Ce soir</a>
 </nav>
-
-<script src="js/commun.js"></script>
 </body>
 </html>
