@@ -60,6 +60,12 @@ def simplifier(texte):
     return ' '.join(re.findall(r'[a-z0-9]+', sans_accents.lower().replace('œ', 'oe').replace('æ', 'ae')))
 
 
+def nettoyer(titre):
+    """« Beverly Hills (Illusions) S8 (8/32) » devient « Beverly Hills » : un seul titre pour tous les épisodes."""
+    court = re.sub(r'(\s+(\([^()]*(\([^()]*\)[^()]*)*\)|S\d{1,2}|\*\d{4}))+$', '', titre.strip())
+    return court.strip() or titre.strip()
+
+
 # Le premier mot trouvé dans la catégorie décide du genre affiché. L'ordre compte : « dessin animé » avant « série ».
 GENRES = [
     ('jeunesse', 'jeunesse|dessin anime|animation|anime|manga|enfant'),
@@ -99,7 +105,7 @@ def lire_guide(contenu, chaines, depuis):
         if element.tag != 'programme':
             continue
         chaine = chaines.get(element.get('channel'))
-        titre = (element.findtext('title') or '').strip()
+        titre = nettoyer(element.findtext('title') or '')
         if chaine and titre:
             debut, fin = (instant(element.get(c)) for c in ('start', 'stop'))
             if debut and (fin or debut) > depuis:
@@ -109,7 +115,7 @@ def lire_guide(contenu, chaines, depuis):
                 programmes.append({
                     'chaine': chaine, 'titre': titre, 'genre': genre(categories, minutes, element.find('episode-num') is not None),
                     'debut': debut.isoformat(timespec='minutes'), 'fin': fin and fin.isoformat(timespec='minutes'),
-                    'annee': annee and int(annee[0]),
+                    'annee': annee and int(annee[0]), 'minutes': minutes,
                 })
         element.clear()
     return programmes
@@ -146,33 +152,56 @@ def instant(texte):
 SANS_IMAGE = {'journal', 'météo', 'débat', 'sport', 'émission'}
 
 
+ANIMATION, FAMILLE, ENFANTS = 16, 10751, 10762  # numéros des genres chez TMDB
+
+
+def catalogues(programme):
+    """Où chercher : parmi les films (movie), les séries et émissions (tv), ou les deux."""
+    if programme['genre'] == 'film':
+        return ('movie',)
+    if programme['genre'] == 'jeunesse' and programme['minutes'] >= 65:
+        return ('movie', 'tv')
+    if programme['genre'] == 'documentaire' and programme['annee']:
+        return ('tv', 'movie')
+    return ('tv',)
+
+
+def convient(resultat, programme, catalogue):
+    """Mieux vaut rien qu'une mauvaise image : le titre doit être exactement le même, et le reste doit concorder."""
+    noms = {simplifier(resultat.get(c) or '') for c in ('title', 'original_title', 'name', 'original_name')}
+    if simplifier(programme['titre']) not in noms or not resultat.get('backdrop_path'):
+        return False
+    if catalogue == 'movie' and programme['annee']:
+        sortie = re.match(r'\d{4}', resultat.get('release_date') or '')
+        if not sortie or abs(int(sortie[0]) - programme['annee']) > 1:
+            return False
+    if programme['genre'] in ('film', 'série') or catalogue == 'movie' and programme['genre'] == 'documentaire':
+        return True
+    if programme['genre'] == 'jeunesse' and {ANIMATION, FAMILLE, ENFANTS} & set(resultat.get('genre_ids', [])):
+        return True
+    # Une émission française ne prend pas l'image d'une émission étrangère du même nom.
+    return 'FR' in resultat.get('origin_country', [])
+
+
 def chercher(programme, jeton):
-    """Image et résumé d'un titre. Mieux vaut rien qu'une mauvaise image : le titre doit être exactement le même."""
-    film = programme['genre'] == 'film'
+    """Image et résumé d'un titre chez TMDB."""
     parametres = {'query': programme['titre'], 'language': 'fr-FR', 'include_adult': 'false'}
     entetes = {'Accept': 'application/json'}
     if re.fullmatch(r'[0-9a-f]{32}', jeton):  # TMDB donne deux sortes de clés, les deux conviennent
         parametres['api_key'] = jeton
     else:
         entetes['Authorization'] = f'Bearer {jeton}'
-    adresse = f"{TMDB}/search/{'movie' if film else 'tv'}?{urllib.parse.urlencode(parametres)}"
-    reponse = json.loads(telecharger(adresse, entetes, delai=20))
-    titre = simplifier(programme['titre'])
-    for r in reponse.get('results', []):
-        noms = {simplifier(r.get(c) or '') for c in ('title', 'original_title', 'name', 'original_name')}
-        if titre not in noms or not r.get('backdrop_path'):
-            continue
-        sortie = re.match(r'\d{4}', r.get('release_date') or r.get('first_air_date') or '')
-        if film and programme['annee'] and (not sortie or abs(int(sortie[0]) - programme['annee']) > 1):
-            continue
-        if not film and programme['genre'] != 'série' and 'FR' not in r.get('origin_country', []):
-            continue  # une émission française ne prend pas l'image d'une émission étrangère du même nom
-        return {'image': f"https://image.tmdb.org/t/p/w1280{r['backdrop_path']}", 'resume': (r.get('overview') or '').strip()}
+    for catalogue in catalogues(programme):
+        adresse = f'{TMDB}/search/{catalogue}?{urllib.parse.urlencode(parametres)}'
+        for r in json.loads(telecharger(adresse, entetes, delai=20)).get('results', []):
+            if convient(r, programme, catalogue):
+                return {'image': f"https://image.tmdb.org/t/p/w1280{r['backdrop_path']}", 'resume': (r.get('overview') or '').strip()}
     return {}
 
 
 def illustrer(programmes, jeton):
-    cle = lambda p: (p['titre'], p['genre'] == 'film', p['annee'] if p['genre'] == 'film' else None)
+    # L'année ne sert qu'à reconnaître un film : inutile de chercher une série une fois par saison.
+    cle = lambda p: (p['titre'], p['genre'], catalogues(p), p['annee'] if 'movie' in catalogues(p) else None)
     titres = {cle(p): p for p in programmes if p['genre'] not in SANS_IMAGE}
     with ThreadPoolExecutor(4) as equipe:
         trouves = dict(zip(titres, equipe.map(lambda p: chercher(p, jeton), titres.values())))
@@ -184,7 +213,8 @@ def illustrer(programmes, jeton):
 # ---------- Assemblage ----------
 
 def construire(chaines, maintenant, jeton):
-    depuis = (maintenant.astimezone(PARIS) - timedelta(days=1)).replace(hour=6, minute=0, second=0, microsecond=0)
+    # Une journée de télé va de 6 h à 6 h : à 2 h du matin, « hier » commence encore deux dates plus tôt.
+    depuis = (maintenant.astimezone(PARIS) - timedelta(days=1, hours=6)).replace(hour=6, minute=0, second=0, microsecond=0)
     restantes = {c['xmltv']: c['id'] for c in chaines if c.get('xmltv')}
     programmes = []
     for adresse in GUIDES:
@@ -214,7 +244,7 @@ def construire(chaines, maintenant, jeton):
     else:
         print('::notice::Pas de clé TMDB : le guide est publié sans images.')
     for p in programmes:
-        del p['annee']
+        del p['annee'], p['minutes']
     return {'exemple': False, 'maj': heure, 'images': 'TMDB' if images else None, 'chaines': chaines, 'programmes': programmes}
 
 
